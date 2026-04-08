@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+:root {
+  --bg: #040c1a;
+  --surface-1: #071628;
+  --surface-2: #0b1d38;
+  --surface-3: rgba(14, 165, 233, 0.07);
+  --border: rgba(14, 165, 233, 0.14);
+  --border-mid: rgba(14, 165, 233, 0.22);
+  --border-strong: rgba(14, 165, 233, 0.35);
+
+  --teal: #0ea5e9;
+  --teal-light: #38bdf8;
+  --teal-dim: rgba(14, 165, 233, 0.12);
+  --teal-glow: rgba(14, 165, 233, 0.2);
+
+  --emerald: #10b981;
+  --emerald-dim: rgba(16, 185, 129, 0.12);
+
+  --gold: #f59e0b;
+  --gold-dim: rgba(245, 158, 11, 0.1);
+
+  --red: #f43f5e;
+  --red-dim: rgba(244, 63, 94, 0.12);
+
+  --text: #f0f9ff;
+  --text-soft: #94a3b8;
+  --text-muted: #475569;
+
+  --font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font);
+  background:
+    radial-gradient(
+      ellipse 60% 40% at 15% 10%,
+      rgba(14, 165, 233, 0.1),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 88% 85%,
+      rgba(16, 185, 129, 0.07),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 80% 15%,
+      rgba(14, 165, 233, 0.05),
+      transparent
+    ),
+    linear-gradient(180deg, #040c1a 0%, #060f20 60%, #04091a 100%);
+  background-attachment: fixed;
+}
+
+button,
+input,
+textarea,
+audio {
+  font: inherit;
+}
+textarea {
+  resize: none;
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.3);
+  color: white;
+}
+
+/* ── Glass panel ── */
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(14, 165, 233, 0.06) 0%,
+    rgba(7, 22, 40, 0.85) 100%
+  );
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    160deg,
+    rgba(14, 165, 233, 0.09) 0%,
+    rgba(11, 29, 56, 0.92) 100%
+  );
+  border: 1px solid var(--border-mid);
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.06) inset;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ── Teal glow ring ── */
+.teal-ring {
+  box-shadow:
+    0 0 0 1px rgba(14, 165, 233, 0.18),
+    0 0 40px rgba(14, 165, 233, 0.08);
+}
+
+/* ── Scrollbar ── */
+.scroll-clean::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-clean::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-clean::-webkit-scrollbar-thumb {
+  background: rgba(14, 165, 233, 0.18);
+  border-radius: 999px;
+}
+.scroll-clean::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.3);
+}
+
+/* ── Audio player ── */
+.audio-shell {
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(14, 165, 233, 0.06);
+  border: 1px solid var(--border);
+}
+.audio-shell audio {
+  width: 100%;
+  display: block;
+  height: 44px;
+}
+
+/* ── Avatar animations ── */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(14, 165, 233, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+  }
+}
+@keyframes speak-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dot-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+@keyframes waveform {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 18px;
+  }
+}
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes blink-cursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.avatar-float {
+  animation: float 3.2s ease-in-out infinite;
+}
+.avatar-thinking {
+  animation: pulse-ring 1.2s ease-out infinite;
+}
+.avatar-speaking {
+  animation: speak-ring 0.9s ease-out infinite;
+}
+
+.msg-appear {
+  animation: fade-in-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.msg-appear-r {
+  animation: slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cursor-blink {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+/* ── Prescription print ── */
+@media print {
+  body > *:not(#prescription-print) {
+    display: none !important;
+  }
+  #prescription-print {
+    display: block !important;
+  }
+}
+
+/* ── Transcript reveal ── */
+.transcript-panel {
+  overflow: hidden;
+  transition:
+    max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+.transcript-panel.hidden {
+  max-height: 0;
+  opacity: 0;
+}
+.transcript-panel.visible {
+  max-height: 600px;
+  opacity: 1;
+}
+
+/* ── Quick action chips ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-mid);
+  background: var(--teal-dim);
+  color: var(--teal-light);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.chip:hover {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: var(--border-strong);
+}
+.chip.gold {
+  border-color: rgba(245, 158, 11, 0.25);
+  background: var(--gold-dim);
+  color: var(--gold);
+}
+.chip.gold:hover {
+  background: rgba(245, 158, 11, 0.18);
+}
